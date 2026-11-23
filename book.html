@@ -108,8 +108,8 @@ body.sent .done{display:block}
   <div class="intro">
     <div class="label">Reservation</div>
     <h1 data-ja>ご予約</h1><h1 data-en>Book your stay</h1>
-    <p class="lead" data-ja>空いている日を選んで、ご予約ください。ご予約後すぐに、宿泊者名簿・チェックイン方法・お支払い（銀行振込）のご案内をメールでお送りします。</p>
-    <p class="lead" data-en>Choose your dates and book. Right after booking, we will email you the guest register, check-in guide and bank transfer details.</p>
+    <p class="lead" data-ja>空いている日を選んで、ご予約ください。お支払いはクレジットカードで、お支払いが済んだ時点でご予約の確定です。確定後すぐに、宿泊者名簿・チェックイン方法のご案内をメールでお送りします。</p>
+    <p class="lead" data-en>Choose your dates and book. Payment is by credit card, and your booking is confirmed once payment is complete. We will then email you the guest register and check-in guide.</p>
   </div>
 
   <div class="grid">
@@ -165,8 +165,8 @@ body.sent .done{display:block}
         <div class="row one"><div><label><span data-ja>ご質問・ご要望</span><span data-en>Questions or requests</span><small data-ja>任意</small><small data-en>optional</small></label><textarea id="message"></textarea></div></div>
         <input class="hp" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
         <label class="agree"><input type="checkbox" id="agree">
-          <span data-ja>ハウスルール（室内禁煙・ペット不可・22時以降は静かに・ゴミの分別など）に同意します。<a href="index.html#rules" target="_blank" style="text-decoration:underline">ルールを見る</a></span>
-          <span data-en>I agree to the house rules (no smoking indoors, no pets, quiet after 10 pm, garbage separation). <a href="index.html#rules" target="_blank" style="text-decoration:underline">See rules</a></span>
+          <span data-ja>ハウスルール（室内禁煙・ペット不可・22時以降は静かに・ゴミの分別など）と、キャンセルポリシー（料金の欄の下に記載）に同意します。<a href="index.html#rules" target="_blank" style="text-decoration:underline">ルールを見る</a></span>
+          <span data-en>I agree to the house rules (no smoking indoors, no pets, quiet after 10 pm, garbage separation) and the cancellation policy. <a href="index.html#rules" target="_blank" style="text-decoration:underline">See rules</a></span>
         </label>
       </div>
     </form>
@@ -182,11 +182,12 @@ body.sent .done{display:block}
         <dt data-ja>プラン</dt><dt data-en>Plan</dt><dd id="sP">—</dd>
       </dl>
       <div class="total"><span data-ja>料金（合計）</span><span data-en>Total</span><b id="sT">—</b></div>
-      <button class="submit" id="send" type="button" disabled><span data-ja>予約する</span><span data-en>Book now</span></button>
+      <button class="submit" id="send" type="button" disabled><span data-ja>カードで支払って予約する</span><span data-en>Pay by card and book</span></button>
       <div class="msg" id="err"></div>
       <ul class="info">
         <li data-ja>チェックイン 14:00〜20:00／チェックアウト 10:00</li><li data-en>Check-in 14:00–20:00 / Check-out 10:00</li>
-        <li data-ja>お支払いは銀行振込で、チェックインの7日前までです（ご案内はメールで）</li><li data-en>Payment by bank transfer, due 7 days before check-in (details by email)</li>
+        <li data-ja>お支払いはクレジットカード（Apple Pay・Google Pay も可）。カード番号は決済会社 Stripe の画面で入れていただき、当方には残りません</li><li data-en>Payment by credit card (Apple Pay / Google Pay accepted) on the secure Stripe page. We never see your card number</li>
+        <li data-ja>キャンセルと返金：宿泊日の30日前から宿泊料の30％、14日前から50％、7日前から70％、前日・当日・ご連絡なしは100％のキャンセル料をいただき、残りを返金します（31日以上前のキャンセルは全額返金）。キャンセルはメールでご連絡ください。</li><li data-en>Cancellation &amp; refunds: from 30 days before the stay a 30% fee applies, from 14 days 50%, from 7 days 70%, and 100% on the day before, the day of stay or for no-shows; the rest is refunded (full refund 31 or more days before). Please email us to cancel.</li>
         <li data-ja>駐車場は2台まで</li><li data-en>Parking for up to 2 cars</li>
         <li data-ja>お問い合わせ：<a href="mailto:yslegend0210@gmail.com" style="text-decoration:underline">yslegend0210@gmail.com</a></li><li data-en>Questions: <a href="mailto:yslegend0210@gmail.com" style="text-decoration:underline">yslegend0210@gmail.com</a></li>
       </ul>
@@ -196,8 +197,8 @@ body.sent .done{display:block}
   <div class="done" id="done">
     <div class="label">Thank you</div>
     <h2 data-ja>ご予約ありがとうございます</h2><h2 data-en>Thank you for your booking</h2>
-    <p data-ja>宿泊者名簿・チェックイン方法・お支払い（銀行振込）のご案内をメールでお送りしました。メールが届かないときは、迷惑メールのフォルダもご確認ください。</p>
-    <p data-en>We have emailed you the guest register, check-in guide and bank transfer details. If you can't find it, please check your spam folder.</p>
+    <p data-ja id="doneJa">お支払いを受け付け、ご予約が確定しました。宿泊者名簿・チェックイン方法のご案内をメールでお送りしました。メールが届かないときは、迷惑メールのフォルダもご確認ください。</p>
+    <p data-en id="doneEn">Your payment has been received and your booking is confirmed. We have emailed you the guest register and check-in guide. If you can't find it, please check your spam folder.</p>
     <p class="no" id="doneNo"></p>
     <a href="index.html"><span data-ja>ホームへ戻る</span><span data-en>Back to home</span></a>
   </div>
@@ -320,14 +321,14 @@ async function loadBusy(){
 $('send').onclick=async()=>{
   const d={checkin:ci,checkout:co,plan:plan(),adult:$('adult').value,child:$('child').value,infant:$('infant').value,
     time:$('time').value,name:$('name').value.trim(),email:$('email').value.trim(),phone:$('phone').value.trim(),
-    message:$('message').value.trim(),website:$('website').value,lang:html.lang};
+    message:$('message').value.trim(),website:$('website').value,lang:html.lang,back:location.origin+location.pathname};
   if(!d.name||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)||!d.phone){$('err').textContent=T('お名前・メールアドレス・電話番号を入れてください。','Please enter your name, email and phone.');return}
   if(!GAS_URL){$('err').textContent=T('見本のため、まだ送れません。','This is a preview — sending is not connected yet.');return}
   $('send').disabled=true;$('err').textContent=T('送っています…','Sending…');
   try{
     const r=await fetch(GAS_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)});
     const j=await r.json();
-    if(j.ok){$('doneNo').textContent=T('受付番号：','Booking No.: ')+j.no;document.body.classList.add('sent');scrollTo(0,0);return}
+    if(j.ok&&j.url){$('err').textContent=T('お支払いの画面へ移ります…','Opening the payment page…');location.href=j.url;return}
     const m={taken:T('申し訳ありません。その日は先に予約が入りました。別の日をお選びください。','Sorry, those dates were just booked. Please choose other dates.'),
       dates:T('日にちを選び直してください。','Please choose your dates again.'),guests:T('人数を確かめてください。','Please check the number of guests.'),
       contact:T('お名前・メールアドレス・電話番号を確かめてください。','Please check your name, email and phone.')};
@@ -337,10 +338,34 @@ $('send').onclick=async()=>{
   summary();
 };
 
+// ===== カードの画面から戻ったとき =====
+async function afterStripe(){
+  const q=new URLSearchParams(location.search), sid=q.get('paid'), no=q.get('cancel');
+  if(!sid&&!no)return;
+  history.replaceState(null,'',location.pathname);
+  if(sid){
+    document.body.classList.add('sent');
+    const setMsg=(ja,en)=>{$('doneJa').textContent=ja;$('doneEn').textContent=en};
+    setMsg('お支払いを確かめています…','Checking your payment…');
+    for(let i=0;i<5;i++){
+      try{const j=await (await fetch(GAS_URL+'?a=paid&cs='+encodeURIComponent(sid))).json();
+        if(j.ok&&j.status==='paid'){setMsg('お支払いを受け付け、ご予約が確定しました。宿泊者名簿・チェックイン方法のご案内をメールでお送りしました。メールが届かないときは、迷惑メールのフォルダもご確認ください。',"Your payment has been received and your booking is confirmed. We have emailed you the guest register and check-in guide. If you can't find it, please check your spam folder.");$('doneNo').textContent=T('受付番号：','Booking No.: ')+j.no;return}
+      }catch(e){}
+      await new Promise(r=>setTimeout(r,3000));
+    }
+    setMsg('お支払いの確認に時間がかかっています。確定するとメールが届きます。しばらく届かないときは、お手数ですがメールでお問い合わせください。','Confirming your payment is taking a little longer. You will receive an email once confirmed. If it does not arrive, please email us.');
+    return;
+  }
+  try{await fetch(GAS_URL+'?a=cancel&no='+encodeURIComponent(no)+'&t='+encodeURIComponent(q.get('t')||''))}catch(e){}
+  $('err').textContent=T('お支払いが済んでいないため、ご予約はまだ入っていません。もう一度お選びください。','Payment was not completed, so no booking was made. Please try again.');
+  await loadBusy();
+  return true;
+}
+
 // ===== はじめ =====
 let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
 setLang(saved||(/^ja/i.test(navigator.language)?'ja':'en'));
-loadBusy();
+afterStripe().then(done=>{if(!done)loadBusy()});
 </script>
 </body>
 </html>
