@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mukaishima-kakurega.github.io/sitemap.xml
