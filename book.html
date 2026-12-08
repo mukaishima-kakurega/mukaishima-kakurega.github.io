@@ -219,7 +219,10 @@ const GAS_URL = 'https://script.google.com/macros/s/AKfycbwet2ChWE0YX8Tgn8kS4oJM
 const BASE = 28000, BBQ_PLUS = 3000;   // 1泊・6名まで同じ（まめわざと同じ決まり）
 // 高い時期：[はじめ(月日), おわり(月日), 足す額]。おわりの日の夜も含む。年をまたぐのは 1230〜102
 const SEASON = [[807,816,22000],[501,506,20000],[1226,1229,10000],[102,103,10000],[1230,102,20000],[428,431,7000],[725,726,27000]];
+// 値下げ：[はじめ, おわり, 1泊の料金]。おわりの日の夜も含む（2026-12-08）
+const SALE = [['2026-12-08','2026-12-23',25000],['2027-01-04','2027-01-31',25000]];
 function nightPrice(d, plan){ // d: Date（泊まる夜）
+  const k=ymd(d); for(const [f,t,v] of SALE){ if(k>=f&&k<=t) return v+(plan==='bbq'?BBQ_PLUS:0); }
   const md=(d.getMonth()+1)*100+d.getDate(); let plus=0;
   for(const [f,t,v] of SEASON){ const hit=f<=t?(md>=f&&md<=t):(md>=f||md<=t); if(hit&&v>plus)plus=v; }
   return BASE+plus+(plan==='bbq'?BBQ_PLUS:0);
