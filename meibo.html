@@ -194,7 +194,7 @@ input[type=file]{font-size:14px;width:100%}
           <select id="paidPark"><option value="" data-ja="--" data-en="--"></option><option value="0" data-ja="利用しない" data-en="No"></option><option value="1" data-ja="1台利用" data-en="1 car"></option><option value="2" data-ja="2台利用" data-en="2 cars"></option></select>
           <div id="coinBox" class="hide" style="margin-top:8px"><label class="chk small"><input type="checkbox" id="coinOk"><span class="req" data-ja="有料駐車場の料金は、自分で支払うことを了承します" data-en="I understand that I pay the parking fee myself"></span></label></div>
         </div>
-        <label class="chk small fld"><input type="checkbox" id="parkOk"><span class="req" data-ja="となりのお宅の駐車場には決して入りません。駐車場の区切りを必ず確かめます。" data-en="I will never enter the neighbors' parking spaces, and will check the parking boundaries."></span></label>
+        <label class="chk small fld" id="parkOkBox"><input type="checkbox" id="parkOk"><span class="req" data-ja="となりのお宅の駐車場には決して入りません。駐車場の区切りを必ず確かめます。" data-en="I will never enter the neighbors' parking spaces, and will check the parking boundaries."></span></label>
       </div>
       <div id="bbqSec" class="fld hide">
         <label class="f req" data-ja="バーベキューセットをご利用されますか？" data-en="Would you like to use the BBQ set?"></label>
@@ -309,6 +309,9 @@ const BBQ_ON = { akane: false, kakurega: true };
 const BBQ = () => !!BBQ_ON[INN];
 // 12/13 見本（やますけさんの KAKUREGA の名簿）と同じく、台数を選ぶと「n台目の車種」を聞く。KAKUREGA は全長5m超は止められない
 const VT_ON = { akane: false, kakurega: true };
+// 12/13 本人「となりのお宅の駐車場の確認は KAKUREGA はいらない」→ KAKUREGA では出さない（GAS には了承ありとして送る）
+const NEIGHBOR_ON = { akane: true, kakurega: false };
+const NEIGHBOR = () => NEIGHBOR_ON[INN] !== false;
 const VT = [['軽自動車/小型車','Kei car / compact car'],['ミニバン以下（セレナ等）','Minivan or smaller (e.g. Serena)'],['全長5mまで（アルファード等）','Up to 5 m long (e.g. Alphard)'],
             ['全長5m超（ハイエースロング・キャンピングカー等）','Over 5 m long (e.g. HiAce long body, camper)'],['未定','Not decided yet'],['わからない','Not sure']];
 const VT_XL = '全長5m超（ハイエースロング・キャンピングカー等）';
@@ -485,7 +488,7 @@ async function submitForm(ev){
     const vts = [...document.querySelectorAll('#vtList select')].map(s => s.value);
     if (vts.some(v => !v)) return E('お車の車種を選んでください。','Please choose the vehicle type of each car.');
     if (vts.includes(VT_XL)) return E('全長5mを超えるお車は駐車できません。','Cars longer than 5 m cannot be parked.');
-    if (!$('parkOk').checked) return E('駐車の確認にチェックをお願いします。','Please tick the parking confirmation.');
+    if (NEIGHBOR() && !$('parkOk').checked) return E('駐車の確認にチェックをお願いします。','Please tick the parking confirmation.');
   }
   const pp = SHOW() && tr === '車' ? val('paidPark') : '';
   if (SHOW() && tr === '車' && !pp) return E('有料駐車場を使うか選んでください。','Please answer the paid parking question.');
@@ -496,7 +499,7 @@ async function submitForm(ev){
   if (!val('emName') || !val('emTel')) return E('緊急連絡先のお名前と電話番号をご記入ください。','Please enter an emergency contact name and phone.');
   const body = { a:'meibo', t:T0, noise: radio('noise'), ciDate: val('ciDate'), ciTime: val('ciTime'), coDate: val('coDate'), coTime: val('coTime'),
     people: String(adults), kids: String(kids), beds: SHOW() && adults === 2 ? val('beds') : '', site: withOther('site', 'siteOther'), group: val('group'),
-    transport: tr, cars: tr === '車' ? val('cars') : '', vehicles: tr === '車' ? [...document.querySelectorAll('#vtList select')].map(s => s.value) : [], taxiOk: $('taxiOk').checked, parkOk: $('parkOk').checked,
+    transport: tr, cars: tr === '車' ? val('cars') : '', vehicles: tr === '車' ? [...document.querySelectorAll('#vtList select')].map(s => s.value) : [], taxiOk: $('taxiOk').checked, parkOk: NEIGHBOR() ? $('parkOk').checked : true,
     paidPark: pp, coinOk: $('coinOk').checked, bbq, bbqOk: bbq === 'yes',
     purpose: withOther('purpose', 'purposeOther'), before: val('before'), after: val('after'), emName: val('emName'), emTel: val('emTel'),
     ads: SHOW() ? radio('ads') : '', news: SHOW() ? radio('news') : '', guests };
@@ -536,6 +539,7 @@ async function start(){
   if (INFO.meibo) $('already').classList.remove('hide');
   ['mailSec', 'paidBox'].forEach(id => $(id).classList.toggle('hide', !SHOW()));
   $('bbqSec').classList.toggle('hide', !BBQ());
+  $('parkOkBox').classList.toggle('hide', !NEIGHBOR());
   if (INN === 'kakurega') noiseKakurega();
   fillSelects(); syncGuests();
   $('guideLink').href = 'annai.html?t=' + encodeURIComponent(T0);
