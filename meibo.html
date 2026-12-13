@@ -296,7 +296,7 @@ const q = new URLSearchParams(location.search);
 const T0 = q.get('t') || '';
 const PREVIEW = !GAS_URL || !T0;   // 12/13 合言葉なしで開いたときも見本の中身を出す（送れない）
 const INN = (!GAS_URL && q.get('inn') === 'kakurega') ? 'kakurega' : INN0;   // 見本のときだけ ?inn=kakurega で切り替えて見られる
-const PHOTO = { akane: 'bed-gold.jpg', kakurega: 'guide/hero.jpg' };   // 12/13 KAKUREGA はやますけさんの案内ページの写真
+const PHOTO = { akane: 'bed-gold.jpg', kakurega: 'guide/meibo-hero.jpg' };   // 12/13 KAKUREGA はやますけさんの名簿と同じ写真
 // 言語ボタンは5つ。韓国語・中国語は今は英語を出す（訳すか消すかは本人が決める）
 const LANGS = [['ja','日本語','JA'],['en','EN','EN'],['ko','한국어','KO'],['zh','中文','ZH'],['tw','繁體中文','TW']];
 let LANG = LANGS.some(x => x[0] === q.get('lang')) ? q.get('lang') : 'ja', INFO = null;
