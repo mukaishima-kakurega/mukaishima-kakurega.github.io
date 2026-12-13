@@ -187,6 +187,7 @@ input[type=file]{font-size:14px;width:100%}
           <select id="cars"></select>
         </div>
         <div id="carOver" class="errBox hide"></div>
+        <div id="vtList"></div>
         <div class="parkCard"><div class="h"><span style="font-weight:400">Ⓟ</span> <span data-ja="駐車場のご案内" data-en="Parking"></span></div><div class="b" id="parkInfo"></div></div>
         <div id="paidBox" class="fld hide">
           <label class="f req" data-ja="近くの有料駐車場（コインパーキング）を使いますか" data-en="Will you use a nearby paid (coin) parking lot?"></label>
@@ -306,6 +307,19 @@ const SHOW = () => !!EXTRA[INN];
 // 12/13 見本（やますけさんの KAKUREGA の名簿）には BBQ の問いがある。茜にはない
 const BBQ_ON = { akane: false, kakurega: true };
 const BBQ = () => !!BBQ_ON[INN];
+// 12/13 見本（やますけさんの KAKUREGA の名簿）と同じく、台数を選ぶと「n台目の車種」を聞く。KAKUREGA は全長5m超は止められない
+const VT_ON = { akane: false, kakurega: true };
+const VT = [['軽自動車/小型車','Kei car / compact car'],['ミニバン以下（セレナ等）','Minivan or smaller (e.g. Serena)'],['全長5mまで（アルファード等）','Up to 5 m long (e.g. Alphard)'],
+            ['全長5m超（ハイエースロング・キャンピングカー等）','Over 5 m long (e.g. HiAce long body, camper)'],['未定','Not decided yet'],['わからない','Not sure']];
+const VT_XL = '全長5m超（ハイエースロング・キャンピングカー等）';
+function renderVT(){
+  const box = $('vtList'), n = VT_ON[INN] ? (+$('cars').value || 0) : 0;
+  const keep = [...box.querySelectorAll('select')].map(s => s.value);
+  box.innerHTML = Array.from({length: n}, (_, i) => '<div class="fld"><label class="f req">' + L((i+1) + '台目の車種', 'Car ' + (i+1) + ' — vehicle type') + '</label>'
+    + '<select class="vt"><option value="">--</option>' + VT.map(v => '<option value="' + v[0] + '">' + L(v[0], v[1]) + '</option>').join('') + '</select>'
+    + '<div class="errBox hide vtNo">' + L('全長5mを超えるお車（ハイエースロング・キャンピングカー等）は駐車できません。別のお車でお越しいただくか、ご連絡ください。', 'Cars longer than 5 m (such as a HiAce long body or a camper) cannot be parked. Please come in another car or contact us.') + '</div></div>').join('');
+  box.querySelectorAll('select').forEach((s, i) => { if (keep[i]) s.value = keep[i]; s.onchange = () => s.nextElementSibling.classList.toggle('hide', s.value !== VT_XL); s.onchange(); });
+}
 
 // 国籍（日本語の名前で表に書く）。見本の並び
 const COUNTRIES = [['日本','Japan'],['韓国','South Korea'],['台湾','Taiwan'],['香港','Hong Kong'],['中国','China'],['タイ','Thailand'],['シンガポール','Singapore'],
@@ -468,6 +482,9 @@ async function submitForm(ev){
   if (tr === '車'){
     if (!val('cars')) return E('お車の台数を選んでください。','Please choose the number of cars.');
     if (val('cars') === 'over') return E($('carOver').textContent, $('carOver').textContent);
+    const vts = [...document.querySelectorAll('#vtList select')].map(s => s.value);
+    if (vts.some(v => !v)) return E('お車の車種を選んでください。','Please choose the vehicle type of each car.');
+    if (vts.includes(VT_XL)) return E('全長5mを超えるお車は駐車できません。','Cars longer than 5 m cannot be parked.');
     if (!$('parkOk').checked) return E('駐車の確認にチェックをお願いします。','Please tick the parking confirmation.');
   }
   const pp = SHOW() && tr === '車' ? val('paidPark') : '';
@@ -479,7 +496,7 @@ async function submitForm(ev){
   if (!val('emName') || !val('emTel')) return E('緊急連絡先のお名前と電話番号をご記入ください。','Please enter an emergency contact name and phone.');
   const body = { a:'meibo', t:T0, noise: radio('noise'), ciDate: val('ciDate'), ciTime: val('ciTime'), coDate: val('coDate'), coTime: val('coTime'),
     people: String(adults), kids: String(kids), beds: SHOW() && adults === 2 ? val('beds') : '', site: withOther('site', 'siteOther'), group: val('group'),
-    transport: tr, cars: tr === '車' ? val('cars') : '', taxiOk: $('taxiOk').checked, parkOk: $('parkOk').checked,
+    transport: tr, cars: tr === '車' ? val('cars') : '', vehicles: tr === '車' ? [...document.querySelectorAll('#vtList select')].map(s => s.value) : [], taxiOk: $('taxiOk').checked, parkOk: $('parkOk').checked,
     paidPark: pp, coinOk: $('coinOk').checked, bbq, bbqOk: bbq === 'yes',
     purpose: withOther('purpose', 'purposeOther'), before: val('before'), after: val('after'), emName: val('emName'), emTel: val('emTel'),
     ads: SHOW() ? radio('ads') : '', news: SHOW() ? radio('news') : '', guests };
@@ -530,7 +547,7 @@ async function start(){
   $('site').onchange = () => $('siteOther').classList.toggle('hide', $('site').value !== 'その他');
   $('purpose').onchange = () => $('purposeOther').classList.toggle('hide', $('purpose').value !== 'その他');
   $('transport').onchange = () => { const t = $('transport').value; $('taxiBox').classList.toggle('hide', t !== 'タクシー'); $('carBox').classList.toggle('hide', t !== '車'); $('transportOther').classList.toggle('hide', t !== 'その他'); };
-  $('cars').onchange = () => $('carOver').classList.toggle('hide', $('cars').value !== 'over');
+  $('cars').onchange = () => { $('carOver').classList.toggle('hide', $('cars').value !== 'over'); renderVT(); };
   $('paidPark').onchange = () => $('coinBox').classList.toggle('hide', !($('paidPark').value === '1' || $('paidPark').value === '2'));
   document.querySelectorAll('input[name="bbq"]').forEach(r => r.onchange = () => $('bbqBox').classList.toggle('hide', radio('bbq') !== 'yes'));
   $('step2').onsubmit = submitForm;
