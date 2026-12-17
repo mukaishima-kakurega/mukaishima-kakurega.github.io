@@ -367,6 +367,21 @@ footer .sns a{border:1px solid #33454c;color:#fff;border-radius:999px;padding:9p
 .fade.in{opacity:1;transform:none}
 @media(max-width:760px){section{padding:110px 0}.intro{padding:120px 0 100px}}
 </style>
+<script>
+// どこから来たかを覚える（2026-12-17）。最初に来た時の前のページと utm だけ。個人の情報は入れない。90日で消える
+(function(){try{
+  var K='kk_src',now=Date.now(),o=null;
+  try{o=JSON.parse(localStorage.getItem(K)||'null')}catch(e){}
+  if(o&&now-o.t>90*864e5)o=null;
+  var q=new URLSearchParams(location.search),us=q.get('utm_source')||'';
+  var ref=document.referrer||'',ext=ref&&ref.indexOf(location.origin)!==0;
+  if(o&&!(us&&!o.us))return;
+  if(!us&&!ext&&o)return;
+  localStorage.setItem(K,JSON.stringify({t:now,at:new Date().toISOString(),ref:ext?ref.slice(0,300):'',
+    us:us.slice(0,60),um:(q.get('utm_medium')||'').slice(0,60),uc:(q.get('utm_campaign')||'').slice(0,60),
+    page:location.pathname.slice(0,60)}));
+}catch(e){}})();
+</script>
 </head>
 <body>
 

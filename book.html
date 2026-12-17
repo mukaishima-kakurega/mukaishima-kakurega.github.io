@@ -102,6 +102,21 @@ textarea{min-height:110px;resize:vertical}
 body.sent .grid,body.sent .intro{display:none}
 body.sent .done{display:block}
 </style>
+<script>
+// どこから来たかを覚える（2026-12-17）。最初に来た時の前のページと utm だけ。個人の情報は入れない。90日で消える
+(function(){try{
+  var K='kk_src',now=Date.now(),o=null;
+  try{o=JSON.parse(localStorage.getItem(K)||'null')}catch(e){}
+  if(o&&now-o.t>90*864e5)o=null;
+  var q=new URLSearchParams(location.search),us=q.get('utm_source')||'';
+  var ref=document.referrer||'',ext=ref&&ref.indexOf(location.origin)!==0;
+  if(o&&!(us&&!o.us))return;
+  if(!us&&!ext&&o)return;
+  localStorage.setItem(K,JSON.stringify({t:now,at:new Date().toISOString(),ref:ext?ref.slice(0,300):'',
+    us:us.slice(0,60),um:(q.get('utm_medium')||'').slice(0,60),uc:(q.get('utm_campaign')||'').slice(0,60),
+    page:location.pathname.slice(0,60)}));
+}catch(e){}})();
+</script>
 </head>
 <body>
 <header>
@@ -168,7 +183,15 @@ body.sent .done{display:block}
         </div>
         <div class="row">
           <div><label><span data-ja>到着の予定</span><span data-en>Arrival time</span><small>14:00–20:00</small></label><select id="time"></select></div>
-          <div></div>
+          <div><label><span data-ja>KAKUREGA を知ったきっかけ</span><span data-en>How did you find us?</span><small data-ja>任意</small><small data-en>optional</small></label><select id="how">
+            <option value=""></option>
+            <option value="google" data-l-ja="Google 検索" data-l-en="Google search">Google 検索</option>
+            <option value="instagram" data-l-ja="Instagram" data-l-en="Instagram">Instagram</option>
+            <option value="ota" data-l-ja="Airbnb・楽天oyado を見て" data-l-en="Saw us on Airbnb / Rakuten Oyado">Airbnb・楽天oyado を見て</option>
+            <option value="friend" data-l-ja="知人の紹介" data-l-en="A friend told me">知人の紹介</option>
+            <option value="again" data-l-ja="前に泊まった" data-l-en="Stayed before">前に泊まった</option>
+            <option value="other" data-l-ja="その他" data-l-en="Other">その他</option>
+          </select></div>
         </div>
         <div class="row one"><div><label><span data-ja>ご質問・ご要望</span><span data-en>Questions or requests</span><small data-ja>任意</small><small data-en>optional</small></label><textarea id="message"></textarea></div></div>
         <input class="hp" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -233,7 +256,7 @@ const MONTHS_AHEAD = 12;   // 何か月先まで予約できるか
 
 // ===== 言語 =====
 const html=document.documentElement, langBtn=document.getElementById('langBtn');
-function setLang(l){html.lang=l;langBtn.textContent=l==='ja'?'EN':'日本語';try{localStorage.setItem('lang',l)}catch(e){};render();summary()}
+function setLang(l){html.lang=l;document.querySelectorAll('#how option[data-l-ja]').forEach(o=>o.textContent=o.dataset['l'+(l==='en'?'En':'Ja')]);langBtn.textContent=l==='ja'?'EN':'日本語';try{localStorage.setItem('lang',l)}catch(e){};render();summary()}
 langBtn.onclick=()=>setLang(html.lang==='ja'?'en':'ja');
 const T=(ja,en)=>html.lang==='en'?en:ja;
 
@@ -332,7 +355,8 @@ async function loadBusy(){
 $('send').onclick=async()=>{
   const d={checkin:ci,checkout:co,plan:plan(),adult:$('adult').value,child:$('child').value,infant:$('infant').value,
     time:$('time').value,name:$('name').value.trim(),email:$('email').value.trim(),phone:$('phone').value.trim(),
-    message:$('message').value.trim(),website:$('website').value,lang:html.lang,back:location.origin+location.pathname};
+    message:$('message').value.trim(),website:$('website').value,lang:html.lang,back:location.origin+location.pathname,
+    how:$('how').value,src:(()=>{try{return JSON.parse(localStorage.getItem('kk_src')||'null')||{}}catch(e){return {}}})()};
   if(!d.name||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)||!d.phone){$('err').textContent=T('お名前・メールアドレス・電話番号を入れてください。','Please enter your name, email and phone.');return}
   if(!GAS_URL){$('err').textContent=T('見本のため、まだ送れません。','This is a preview — sending is not connected yet.');return}
   $('send').disabled=true;$('err').textContent=T('送っています…','Sending…');
