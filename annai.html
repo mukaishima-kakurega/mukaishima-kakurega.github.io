@@ -1029,7 +1029,6 @@ body.lang-tw .ss-carousel.is-seamless .ss-carousel__item figcaption {
     <div class="hero-eyebrow"><span class="jp">ご宿泊者様へ</span><span class="en-only">Guest Information</span><span class="ko-only">숙박객 여러분께</span><span class="zh-only">致各位住客</span><span class="tw-only">致各位住客</span></div>
   </header>
   <div id="stayBox" style="display:none;text-align:center;margin:-8px 0 28px;font-size:14px;line-height:1.9">
-    <div id="stayDates" style="letter-spacing:.08em;color:var(--ss-muted)"></div>
     <div id="meiboAsk" style="display:none;margin-top:14px;padding:16px;border:1px solid var(--ss-border);background:var(--ss-bg-alt)">
       <div><span class="jp">はじめに、宿泊者名簿のご記入をお願いします。</span><span class="en-only">First, please complete the guest registration.</span><span class="ko-only">먼저 숙박자 명부를 작성해 주십시오.</span><span class="zh-only">首先，请填写住宿登记。</span><span class="tw-only">首先，請填寫住宿登記。</span></div>
       <a id="meiboLink" href="#" style="display:inline-block;margin-top:10px;padding:10px 26px;border-radius:999px;background:#111;color:#fff;text-decoration:none;font-size:13px"><span class="jp">宿泊者名簿を記入する</span><span class="en-only">Register guest details</span><span class="ko-only">숙박자 명부 작성</span><span class="zh-only">填写住宿登记</span><span class="tw-only">填寫住宿登記</span></a>
@@ -1450,9 +1449,7 @@ body.lang-tw .ss-carousel.is-seamless .ss-carousel__item figcaption {
       const g = await (await fetch(GAS_URL + '?a=guide&t=' + encodeURIComponent(T))).json();
       if (!g || !g.ok || g.cancelled) return;
       const md = s => (+s.slice(5,7)) + '/' + (+s.slice(8,10));
-      document.getElementById('stayDates').textContent = md(g.ci) + ' — ' + md(g.co);
-      if (!g.meibo) { document.getElementById('meiboAsk').style.display = ''; document.getElementById('meiboLink').href = 'meibo.html?t=' + encodeURIComponent(T); }
-      document.getElementById('stayBox').style.display = '';
+      if (!g.meibo) { document.getElementById('meiboAsk').style.display = ''; document.getElementById('meiboLink').href = 'meibo.html?t=' + encodeURIComponent(T); document.getElementById('stayBox').style.display = ''; }
     } catch (e) {}
   })();
 </script>
