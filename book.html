@@ -182,7 +182,7 @@ body.sent .done{display:block}
           <div><label><span data-ja>電話番号</span><span data-en>Phone</span></label><input id="phone" type="tel" autocomplete="tel" required></div>
         </div>
         <div class="row">
-          <div><label><span data-ja>到着の予定</span><span data-en>Arrival time</span><small>14:00–20:00</small></label><select id="time"></select></div>
+          <div><label><span data-ja>到着の予定</span><span data-en>Arrival time</span><small>14:00〜</small></label><select id="time"></select></div>
           <div><label><span data-ja>KAKUREGA を知ったきっかけ</span><span data-en>How did you find us?</span><small data-ja>任意</small><small data-en>optional</small></label><select id="how">
             <option value=""></option>
             <option value="google" data-l-ja="Google 検索" data-l-en="Google search">Google 検索</option>
@@ -216,7 +216,7 @@ body.sent .done{display:block}
       <button class="submit" id="send" type="button" disabled><span data-ja>カードで支払って予約する</span><span data-en>Pay by card and book</span></button>
       <div class="msg" id="err"></div>
       <ul class="info">
-        <li data-ja>チェックイン 14:00〜20:00／チェックアウト 10:00</li><li data-en>Check-in 14:00–20:00 / Check-out 10:00</li>
+        <li data-ja>チェックイン 14:00〜（セルフチェックイン）／チェックアウト 10:00</li><li data-en>Check-in from 14:00 (self check-in) / Check-out 10:00</li>
         <li data-ja>お支払いはクレジットカード（Apple Pay・Google Pay も可）。カード番号は決済会社 Stripe の画面で入れていただき、当方には残りません</li><li data-en>Payment by credit card (Apple Pay / Google Pay accepted) on the secure Stripe page. We never see your card number</li>
         <li data-ja>キャンセルと返金：宿泊日の30日前から宿泊料の30％、14日前から50％、7日前から70％、前日・当日・ご連絡なしは100％のキャンセル料をいただき、残りを返金します（31日以上前のキャンセルは全額返金）。キャンセルはメールでご連絡ください。</li><li data-en>Cancellation &amp; refunds: from 30 days before the stay a 30% fee applies, from 14 days 50%, from 7 days 70%, and 100% on the day before, the day of stay or for no-shows; the rest is refunded (full refund 31 or more days before). Please email us to cancel.</li>
         <li data-ja>駐車場は2台まで</li><li data-en>Parking for up to 2 cars</li>
@@ -319,7 +319,7 @@ document.getElementById('next').onclick=()=>{view=new Date(view.getFullYear(),vi
 // ===== 人数・到着時間 =====
 function opts(id,from,to,sel){const e=document.getElementById(id);e.innerHTML='';for(let i=from;i<=to;i++){const o=document.createElement('option');o.value=i;o.textContent=i;if(i===sel)o.selected=true;e.appendChild(o)}}
 opts('adult',1,6,2);opts('child',0,5,0);opts('infant',0,4,0);
-(function(){const e=document.getElementById('time');e.innerHTML='';for(let h=14;h<=20;h++)for(const mm of['00','30']){if(h===20&&mm==='30')continue;const o=document.createElement('option');o.value=o.textContent=h+':'+mm;if(h===16&&mm==='00')o.selected=true;e.appendChild(o)}})();
+(function(){const e=document.getElementById('time');e.innerHTML='';for(let h=14;h<=23;h++)for(const mm of['00','30']){if(h===23&&mm==='30')continue;const o=document.createElement('option');o.value=o.textContent=h+':'+mm;if(h===16&&mm==='00')o.selected=true;e.appendChild(o)}})();
 
 // ===== まとめ =====
 const $=id=>document.getElementById(id);

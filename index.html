@@ -277,6 +277,15 @@ h2{font-weight:900;font-size:clamp(28px,4.6vw,52px);line-height:1.38;margin-top:
 .rail-nav{display:flex;gap:8px;justify-content:flex-end;max-width:1200px;margin:20px auto 0;padding:0 24px}
 .rail-nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:15px;color:var(--ink)}
 
+
+/* BBQ */
+.bbq2{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:40px}
+.bbq2 figure{margin:0}
+.bbq2 img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:16px;cursor:zoom-in}
+.bbq2 img.grill{object-fit:contain;background:#fff}
+.bbq2 figcaption{font-size:12px;color:var(--sub);margin-top:8px}
+@media(max-width:760px){.bbq2{grid-template-columns:1fr}}
+
 /* 設備 */
 .sand{background:var(--sand)}
 .strip{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:40px}
@@ -397,6 +406,7 @@ footer .sns a{border:1px solid #33454c;color:#fff;border-radius:999px;padding:9p
   <a href="#about"><span data-ja>KAKUREGAについて</span><span data-en>About</span><small>ABOUT</small></a>
   <a href="#stay"><span data-ja>お部屋と設備</span><span data-en>Rooms</span><small>STAY</small></a>
   <a href="#enjoy"><span data-ja>過ごし方</span><span data-en>Things to do</span><small>ENJOY</small></a>
+  <a href="#bbq"><span data-ja>BBQ</span><span data-en>BBQ</span><small>BBQ</small></a>
   <a href="#price"><span data-ja>料金</span><span data-en>Rates</span><small>RATES</small></a>
   <a href="#book"><span data-ja>ご予約</span><span data-en>Book</span><small>RESERVATION</small></a>
   <a href="#access"><span data-ja>アクセス</span><span data-en>Access</span><small>ACCESS</small></a>
@@ -446,7 +456,7 @@ footer .sns a{border:1px solid #33454c;color:#fff;border-radius:999px;padding:9p
         <img src="img/beach2.jpg" alt="目の前の海" loading="lazy">
         <div class="in"><div class="no">02</div>
           <h3 data-ja>目の前は海。<br>海水浴も、釣りも。</h3><h3 data-en>The sea is right there.<br>Swim, fish, unwind.</h3>
-          <p data-ja>BBQの道具もそろっています。</p><p data-en>BBQ equipment is also available.</p></div>
+          <p data-ja>屋根つきのBBQスペースもあります。</p><p data-en>There is also a covered BBQ space.</p></div>
       </div>
       <div class="card fade">
         <img src="img/bridge.jpg" alt="しまなみ海道の橋" loading="lazy">
@@ -513,7 +523,7 @@ footer .sns a{border:1px solid #33454c;color:#fff;border-radius:999px;padding:9p
       <div><small>AMENITIES</small><span data-ja>タオル・歯ブラシ</span><span data-en>Towels &amp; toothbrushes</span></div>
       <div><small>PARKING</small><span data-ja>駐車場2台まで</span><span data-en>Parking for up to 2 cars</span></div>
       <div><small>BICYCLE</small><span data-ja>室内の自転車置き場</span><span data-en>Indoor bike storage</span></div>
-      <div><small>BBQ</small><span data-ja>BBQの道具</span><span data-en>BBQ equipment</span></div>
+      <div><small>BBQ</small><span data-ja>BBQスペース・ガスグリル</span><span data-en>BBQ space &amp; gas grill</span></div>
     </div>
     <div class="fade" style="margin-top:28px">
       <details><summary><span data-ja>キッチン用品・食器</span><span data-en>Kitchenware</span></summary><div class="body">
@@ -552,6 +562,28 @@ footer .sns a{border:1px solid #33454c;color:#fff;border-radius:999px;padding:9p
   <div class="rail-nav"><button data-rail="rail2" data-dir="-1">←</button><button data-rail="rail2" data-dir="1">→</button></div>
 </section>
 
+<!-- BBQ -->
+<section id="bbq">
+  <div class="wrap">
+    <div class="split rev">
+      <div class="ph fade"><img src="img/guide/bbq-space-3.jpg" alt="のれんの下の屋根つきBBQスペース（木のベンチとテーブル）" loading="lazy"></div>
+      <div class="fade">
+        <div class="label">BBQ</div>
+        <h2 data-ja>屋根の下で、<br>海辺のBBQ。</h2>
+        <h2 data-en>Seaside BBQ<br>under the roof.</h2>
+        <p class="lead" data-ja>建物1階、のれんの下に屋根つきのBBQスペースがあります。木のベンチとテーブルで、みんなでBBQを。グリルはイワタニのカセットガス式なので、炭の準備はいりません。トングやお皿はご用意しています。食材はお持ちください。</p>
+        <p class="lead" data-en>On the ground floor, under the noren curtain, there is a covered BBQ space with wooden benches and a table. The grill is an Iwatani cassette-gas grill, so there is no charcoal to prepare. Tongs and plates are provided; please bring your own food.</p>
+        <p class="fine" data-ja>BBQは22:00まで。予備のガスボンベは玄関に置いています。ホームページからのご予約は「BBQプラン」でご利用いただけます。</p>
+        <p class="fine" data-en>BBQ until 22:00. Spare gas cartridges are kept at the entrance. When booking on this website, please choose the "Stay + BBQ" plan.</p>
+      </div>
+    </div>
+    <div class="bbq2 fade">
+      <figure><img src="img/guide/bbq-image.jpg" alt="BBQスペースでのBBQのイメージ" loading="lazy"><figcaption data-ja>※写真はイメージです</figcaption><figcaption data-en>* Image for illustration</figcaption></figure>
+      <figure><img class="grill" src="img/guide/bbq-grill-wide.jpg" alt="イワタニ カセットガス ワイドBBQグリル" loading="lazy"><figcaption data-ja>グリル：イワタニ カセットガス ワイドBBQグリル（写真：イワタニ公式オンラインショップより）</figcaption><figcaption data-en>Grill: Iwatani cassette-gas Wide BBQ Grill (photo: Iwatani official online shop)</figcaption></figure>
+    </div>
+  </div>
+</section>
+
 <!-- 料金 -->
 <section class="sand" id="price">
   <div class="wrap">
@@ -570,7 +602,7 @@ footer .sns a{border:1px solid #33454c;color:#fff;border-radius:999px;padding:9p
         <div class="label">Plan 02</div>
         <h3 data-ja>BBQプラン</h3><h3 data-en>Stay + BBQ</h3>
         <div class="yen">¥31,000<small data-ja>〜 / 泊</small><small data-en>~ / night</small></div>
-        <p data-ja>BBQの道具つき。食材はお持ちください。</p><p data-en>BBQ equipment included. Please bring your own food.</p>
+        <p data-ja>BBQスペースとガスグリルつき（炭はいりません）。食材はお持ちください。</p><p data-en>BBQ space and gas grill included (no charcoal needed). Please bring your own food.</p>
       </div>
     </div>
     <p class="fine" data-ja>チェックイン 14:00〜（セルフチェックイン） ／ チェックアウト 10:00 ／ 30泊以上の長期滞在・お仕事での利用も歓迎です。</p>
@@ -771,7 +803,7 @@ document.querySelectorAll('.fade').forEach(el=>io.observe(el));
 
 // 写真を大きく
 const lb=document.getElementById('lb'),lbImg=lb.querySelector('img');
-document.querySelectorAll('#gal img,.rail img,.strip img').forEach(im=>im.onclick=()=>{lbImg.src=im.src;lb.classList.add('open')});
+document.querySelectorAll('#gal img,.rail img,.strip img,#bbq img').forEach(im=>im.onclick=()=>{lbImg.src=im.src;lb.classList.add('open')});
 lb.onclick=()=>lb.classList.remove('open');
 </script>
 </body>
