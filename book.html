@@ -70,12 +70,6 @@ label small{font-weight:500;color:var(--sub);margin-left:6px}
 input,select,textarea{width:100%;font:inherit;font-size:15px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--deep);outline-offset:-1px;border-color:transparent}
 textarea{min-height:110px;resize:vertical}
-.plans{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.plan{border:1px solid var(--line);border-radius:12px;padding:16px;cursor:pointer;display:block}
-.plan input{display:none}
-.plan b{display:block;font-size:15px}
-.plan span{font-size:13px;color:var(--sub)}
-.plan:has(input:checked){border-color:var(--deep);outline:2px solid var(--deep);outline-offset:-2px}
 .agree{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;margin-top:6px}
 .agree input{width:18px;height:18px;margin-top:4px;flex-shrink:0}
 .hp{position:absolute;left:-9999px}
@@ -153,10 +147,10 @@ body.sent .done{display:block}
         </div>
       </div>
 
-      <!-- 2. 人数とプラン -->
+      <!-- 2. 人数 -->
       <div class="box" style="margin-top:20px">
         <div class="step">STEP 2</div>
-        <h2 data-ja>人数とプラン</h2><h2 data-en>Guests &amp; plan</h2>
+        <h2 data-ja>人数</h2><h2 data-en>Guests</h2>
         <div class="row three">
           <div><label><span data-ja>大人</span><span data-en>Adults</span></label><select id="adult"></select></div>
           <div><label><span data-ja>小学生</span><span data-en>Children (6–12)</span></label><select id="child"></select></div>
@@ -164,12 +158,10 @@ body.sent .done{display:block}
         </div>
         <p class="note" style="margin:-6px 0 16px" data-ja>大人と小学生で6名まで（幼児は数えません）。6名まで同じ料金です。</p>
         <p class="note" style="margin:-6px 0 16px" data-en>Up to 6 adults and children in total (infants not counted). Same price for up to 6 guests.</p>
-        <div class="plans">
-          <label class="plan"><input type="radio" name="plan" value="normal" checked><b data-ja>宿泊プラン</b><b data-en>Stay</b><span data-ja>¥28,000〜／泊・BBQなし</span><span data-en>¥28,000~ / night · no BBQ</span></label>
-          <label class="plan"><input type="radio" name="plan" value="bbq"><b data-ja>BBQプラン</b><b data-en>Stay + BBQ</b><span data-ja>¥31,000〜／泊・道具つき</span><span data-en>¥31,000~ / night · equipment incl.</span></label>
-        </div>
-        <p class="note" data-ja>BBQの食材はお持ちください（島内のスーパーまで車で約7分）。</p>
-        <p class="note" data-en>Please bring your own BBQ food (supermarket about 7 min by car).</p>
+        <p class="note" data-ja>一棟貸し料金 25,000円〜／1泊（日にちによって変わります。日にちを選ぶと合計が出ます）。</p>
+        <p class="note" data-en>Whole house from ¥25,000 / night (rates vary by date; the total appears once you pick your dates).</p>
+        <p class="note" data-ja>屋根つきのBBQスペースとガスグリルもお使いいただけます。食材はお持ちください（島内のスーパーまで車で約7分）。</p>
+        <p class="note" data-en>The covered BBQ space and gas grill are included. Please bring your own food (supermarket about 7 min by car).</p>
       </div>
 
       <!-- 3. お客さま -->
@@ -210,7 +202,6 @@ body.sent .done{display:block}
         <dt data-ja>チェックアウト</dt><dt data-en>Check-out</dt><dd id="sCo">—</dd>
         <dt data-ja>泊数</dt><dt data-en>Nights</dt><dd id="sN">—</dd>
         <dt data-ja>人数</dt><dt data-en>Guests</dt><dd id="sG">—</dd>
-        <dt data-ja>プラン</dt><dt data-en>Plan</dt><dd id="sP">—</dd>
       </dl>
       <div class="total"><span data-ja>料金（合計）</span><span data-en>Total</span><b id="sT">—</b></div>
       <button class="submit" id="send" type="button" disabled><span data-ja>カードで支払って予約する</span><span data-en>Pay by card and book</span></button>
@@ -239,18 +230,18 @@ body.sent .done{display:block}
 // ===== 設定 =====
 // Google Apps Script のウェブアプリの URL（予約の仕組み/コード.gs をデプロイした URL）
 const GAS_URL = 'https://script.google.com/macros/s/AKfycbwet2ChWE0YX8Tgn8kS4oJMvPSZzveU3I0ZHNF_NGUm7YJQpBUabRBY8hvl6l-Ldyqj/exec';
-const BASE = 28000, BBQ_PLUS = 3000;   // 1泊・6名まで同じ（まめわざと同じ決まり）
+const BASE = 28000;   // 1泊・6名まで同じ（BBQも使える）
 // 高い時期：[はじめ(月日), おわり(月日), 足す額]。おわりの日の夜も含む。年をまたぐのは 1230〜102
 const SEASON = [[807,816,22000],[501,506,20000],[1226,1229,10000],[102,103,10000],[1230,102,20000],[428,431,7000],[725,726,27000]];
 // 値下げ：[はじめ, おわり, 1泊の料金]。おわりの日の夜も含む（2026-12-08）
 const SALE = [['2026-12-08','2026-12-23',25000],['2027-01-04','2027-01-31',25000],['2027-02-01','2027-02-28',25000]];
-function nightPrice(d, plan){ // d: Date（泊まる夜）
-  const k=ymd(d); for(const [f,t,v] of SALE){ if(k>=f&&k<=t) return v+(plan==='bbq'?BBQ_PLUS:0); }
+function nightPrice(d){ // d: Date（泊まる夜）
+  const k=ymd(d); for(const [f,t,v] of SALE){ if(k>=f&&k<=t) return v; }
   const md=(d.getMonth()+1)*100+d.getDate(); let plus=0;
   for(const [f,t,v] of SEASON){ const hit=f<=t?(md>=f&&md<=t):(md>=f||md<=t); if(hit&&v>plus)plus=v; }
-  return BASE+plus+(plan==='bbq'?BBQ_PLUS:0);
+  return BASE+plus;
 }
-function totalPrice(plan){ if(!ci||!co)return 0; let t=0; const d=parse(ci); while(ymd(d)<co){t+=nightPrice(d,plan);d.setDate(d.getDate()+1)} return t }
+function totalPrice(){ if(!ci||!co)return 0; let t=0; const d=parse(ci); while(ymd(d)<co){t+=nightPrice(d);d.setDate(d.getDate()+1)} return t }
 const MAX_GUESTS = 6;
 const MONTHS_AHEAD = 12;   // 何か月先まで予約できるか
 
@@ -324,21 +315,18 @@ opts('adult',1,6,2);opts('child',0,5,0);opts('infant',0,4,0);
 // ===== まとめ =====
 const $=id=>document.getElementById(id);
 function nights(){return ci&&co?Math.round((parse(co)-parse(ci))/86400000):0}
-function plan(){return document.querySelector('input[name=plan]:checked').value}
 function summary(){
   const a=+$('adult').value,c=+$('child').value,i=+$('infant').value,n=nights();
   $('sCi').textContent=fmt(ci);$('sCo').textContent=fmt(co);
   $('sN').textContent=n?T(n+'泊',n+(n>1?' nights':' night')):'—';
   $('sG').textContent=T(`大人${a}・小学生${c}・幼児${i}`,`${a} adult${a>1?'s':''}, ${c} child, ${i} infant`);
-  $('sP').textContent=plan()==='bbq'?T('BBQプラン','Stay + BBQ'):T('宿泊プラン','Stay');
-  $('sT').textContent=n?'¥'+totalPrice(plan()).toLocaleString():'—';
+  $('sT').textContent=n?'¥'+totalPrice().toLocaleString():'—';
   let e='';
   if(a+c>MAX_GUESTS)e=T('大人と小学生で6名までです。','Up to 6 adults and children in total.');
   $('err').textContent=e;
   $('send').disabled=!(n&&!e&&$('agree').checked);
 }
 ['adult','child','infant','agree'].forEach(id=>$(id).addEventListener('change',summary));
-document.querySelectorAll('input[name=plan]').forEach(r=>r.addEventListener('change',summary));
 
 // ===== 空いていない日を読む =====
 async function loadBusy(){
@@ -353,7 +341,7 @@ async function loadBusy(){
 
 // ===== 送る =====
 $('send').onclick=async()=>{
-  const d={checkin:ci,checkout:co,plan:plan(),adult:$('adult').value,child:$('child').value,infant:$('infant').value,
+  const d={checkin:ci,checkout:co,plan:'whole',adult:$('adult').value,child:$('child').value,infant:$('infant').value,
     time:$('time').value,name:$('name').value.trim(),email:$('email').value.trim(),phone:$('phone').value.trim(),
     message:$('message').value.trim(),website:$('website').value,lang:html.lang,back:location.origin+location.pathname,
     how:$('how').value,src:(()=>{try{return JSON.parse(localStorage.getItem('kk_src')||'null')||{}}catch(e){return {}}})()};
